@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide Egypt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav id="navbar">
+    <div class="logo" onclick="showSection('home')">
+      <img class="logo-img" src="imges/ChatGPT_Image_Apr_22__2026__05_15_19_PM-removebg-preview.png" alt="Guide Egypt Logo" />
+      <span class="logo-text"><span class="logo-accent"></span></span>
+    </div>
+    <ul class="nav-links">
+      <li><button class="nav-btn active" onclick="showSection('home')">Home</button></li>
+      <li><button class="nav-btn" onclick="showSection('tours')">Tours</button></li>
+      <li><button class="nav-btn" onclick="showSection('guides')">Guides</button></li>
+      <li><button class="nav-btn" onclick="showSection('about')">About Us</button></li>
+    </ul>
+    <button class="btn-login" onclick="showSection('login')">Login</button>
+  </nav>
+
+
+  <!-- SECTION 1: HOME -->
+  <section id="section-home" class="section active">
+    <div class="hero">
+      <div class="hero-bg-pattern"></div>
+      <div class="hero-content">
+        <div class="hero-badge">Certified Guides Across Egypt</div>
+        <h1 class="hero-title">Explore Egypt with <span class="highlight">Trusted Guides</span></h1>
+        <p class="hero-desc">
+          Connect with verified, certified tour guides across Egypt.
+          Safe tourism, authentic experiences, and unforgettable memories —
+          from the pyramids of Giza to the temples of Luxor.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="showSection('tours')">Browse Tours</button>
+          <button class="btn-secondary" onclick="showSection('register')">Become a Guide</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">1,200+</span>
+          <span class="stat-label">Happy Tourists</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">300+</span>
+          <span class="stat-label">Certified Guides</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">50+</span>
+          <span class="stat-label">Destinations</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">4.9 ★</span>
+          <span class="stat-label">Average Rating</span>
+        </div>
+      </div>
+    </div>
+    <div class="how-section">
+      <div class="section-header center">
+        <span class="section-tag">How It Works</span>
+        <h2 class="section-title">Book your tour in 3 easy steps</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Browse &amp; Choose</h3>
+          <p>Explore our verified tours and certified guides. Filter by city, price, and language.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Book Securely</h3>
+          <p>Choose your date and group size. Book with confidence through our secure platform.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Explore &amp; Enjoy</h3>
+          <p>Meet your certified guide and experience Egypt like never before. Leave a review!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 2: TOURS -->
+  <section id="section-tours" class="section">
+    <div class="inner-page-hero">
+      <h1>All Tours</h1>
+      <p>Discover Egypt's wonders with our certified guides</p>
+    </div>
+    <div class="filter-bar">
+      <input class="filter-input" type="text" placeholder="🔍  Search tours..." oninput="filterTours(this.value)" />
+      <select class="filter-select" onchange="filterByCity(this.value)">
+        <option value="">All Cities</option>
+        <option>Cairo</option><option>Luxor</option><option>Aswan</option>
+        <option>Alexandria</option><option>Sharm El-Sheikh</option><option>Hurghada</option>
+      </select>
+    </div>
+    <div class="tours-grid" id="tours-grid">
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/Pyramids & Sphinx Full Da.jpg" alt="Pyramids & Sphinx Full Day" />
+          <span class="tour-badge">Best Seller</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">Pyramids &amp; Sphinx Full Day</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Giza, Cairo</span><span class="tour-price">1,200 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Karim Mostafa</strong></span><span class="tour-rating">★★★★★ 4.9</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('Pyramids & Sphinx Full Day')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('Pyramids & Sphinx Full Day')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/Luxor Temples & Valley of King.jpg" alt="Luxor Temples & Valley of Kings" />
+          <span class="tour-badge">Top Rated</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">Luxor Temples &amp; Valley of Kings</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Luxor</span><span class="tour-price">1,800 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Sara Ahmed</strong></span><span class="tour-rating">★★★★★ 4.8</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('Luxor Temples & Valley of Kings')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('Luxor Temples & Valley of Kings')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/Nile Cruise — Aswan to Luxo.jpg" alt="Nile Cruise" />
+          <span class="tour-badge">New</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">Nile Cruise — Aswan to Luxor</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Aswan</span><span class="tour-price">2,400 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Mohamed Rashed</strong></span><span class="tour-rating">★★★★☆ 4.7</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('Nile Cruise')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('Nile Cruise')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/Mount Sinai Sunrise Hike.jpg" alt="Mount Sinai Sunrise Hike" />
+          <span class="tour-badge">Popular</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">Mount Sinai Sunrise Hike</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Sinai</span><span class="tour-price">900 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Hana Adel</strong></span><span class="tour-rating">★★★★★ 5.0</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('Mount Sinai Sunrise Hike')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('Mount Sinai Sunrise Hike')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/Red Sea Snorkeling & Diving.jpg" alt="Red Sea Snorkeling & Diving" />
+          <span class="tour-badge">Adventure</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">Red Sea Snorkeling &amp; Diving</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Sharm El-Sheikh</span><span class="tour-price">750 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Omar Fares</strong></span><span class="tour-rating">★★★★☆ 4.6</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('Red Sea Snorkeling')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('Red Sea Snorkeling')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/Islamic Cairo & Khan El-Khalili.jpg" alt="Islamic Cairo" />
+          <span class="tour-badge">Cultural</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">Islamic Cairo &amp; Khan El-Khalili</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Cairo</span><span class="tour-price">650 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Youssef Badr</strong></span><span class="tour-rating">★★★★★ 4.9</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('Islamic Cairo')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('Islamic Cairo')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/Alexandria Coastal Discovery.jpg" alt="Alexandria Coastal Discovery" />
+          <span class="tour-badge">Scenic</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">Alexandria Coastal Discovery</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Alexandria</span><span class="tour-price">800 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Nour Ali</strong></span><span class="tour-rating">★★★★☆ 4.7</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('Alexandria Coastal Discovery')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('Alexandria Coastal Discovery')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/Siwa Oasis Desert Safari.jpg" alt="Siwa Oasis Desert Safari" />
+          <span class="tour-badge">Hidden Gem</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">Siwa Oasis Desert Safari</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Siwa</span><span class="tour-price">1,500 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Tarek Nabil</strong></span><span class="tour-rating">★★★★★ 4.8</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('Siwa Oasis')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('Siwa Oasis')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/Abu Simbel Temples Day Trip.jpg" alt="Abu Simbel Temples Day Trip" />
+          <span class="tour-badge">History</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">Abu Simbel Temples Day Trip</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Aswan</span><span class="tour-price">2,000 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Layla Hassan</strong></span><span class="tour-rating">★★★★★ 4.9</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('Abu Simbel Temples')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('Abu Simbel Temples')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/Fayoum Nature & Wadi El-Rayan.jpg" alt="Fayoum Nature" />
+          <span class="tour-badge">Relaxing</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">Fayoum Nature &amp; Wadi El-Rayan</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Fayoum</span><span class="tour-price">700 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Amira Sami</strong></span><span class="tour-rating">★★★★☆ 4.6</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('Fayoum Nature')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('Fayoum Nature')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/3654f87daedf196f4c7465a2f392f6fa.jpg" alt="White Desert" />
+          <span class="tour-badge">Adventure</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">White Desert &amp; Black Desert</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Bahariya</span><span class="tour-price">1,600 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Khalid Mansour</strong></span><span class="tour-rating">★★★★★ 4.9</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('White Desert')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('White Desert')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img-wrap">
+          <img class="tour-img" src="tour/Camel Ride & Desert Sunset.jpg" alt="Camel Ride & Desert Sunset" />
+          <span class="tour-badge">Classic</span>
+        </div>
+        <div class="tour-body">
+          <h3 class="tour-name">Camel Ride &amp; Desert Sunset</h3>
+          <div class="tour-meta"><span class="tour-location">📍 Hurghada</span><span class="tour-price">550 EGP</span></div>
+          <div class="tour-guide-info"><span class="guide-label">Guide: <strong>Rania Fouad</strong></span><span class="tour-rating">★★★★☆ 4.5</span></div>
+          <div class="tour-buttons">
+            <button class="btn-book" onclick="bookTour('Camel Ride & Desert Sunset')">Book Now</button>
+            <button class="btn-details" onclick="showDetails('Camel Ride & Desert Sunset')">Details</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECTION 3: GUIDES -->
+  <section id="section-guides" class="section">
+    <div class="inner-page-hero">
+      <h1>Our Certified Guides</h1>
+      <p>All guides are verified with official Syndicate ID and background checks</p>
+    </div>
+    <div class="guides-grid">
+
+      <div class="guide-card">
+        <img class="guide-photo" src="gauid/Annotation 2026-04-23 193105.png" alt="Karim Mostafa" />
+        <div class="guide-body">
+          <h3 class="guide-name">Karim Mostafa</h3>
+          <p class="guide-exp">⏳ 8 years of experience</p>
+          <p class="guide-langs">🗣️ Arabic, English, French</p>
+          <div class="guide-rating">★★★★★ <span>4.9</span> (124 reviews)</div>
+          <button class="btn-book" onclick="bookTour('Guide: Karim Mostafa')">Book This Guide</button>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <img class="guide-photo" src="gauid/bent.png" alt="Sara Ahmed" />
+        <div class="guide-body">
+          <h3 class="guide-name">Sara Ahmed</h3>
+          <p class="guide-exp">⏳ 5 years of experience</p>
+          <p class="guide-langs">🗣️ Arabic, English, Italian</p>
+          <div class="guide-rating">★★★★★ <span>4.8</span> (98 reviews)</div>
+          <button class="btn-book" onclick="bookTour('Guide: Sara Ahmed')">Book This Guide</button>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <img class="guide-photo" src="gauid/david-clode-On9Od3G73KQ-unsplash.jpg" alt="Mohamed Rashed" />
+        <div class="guide-body">
+          <h3 class="guide-name">Mohamed Rashed</h3>
+          <p class="guide-exp">⏳ 10 years of experience</p>
+          <p class="guide-langs">🗣️ Arabic, English, German</p>
+          <div class="guide-rating">★★★★★ <span>5.0</span> (211 reviews)</div>
+          <button class="btn-book" onclick="bookTour('Guide: Mohamed Rashed')">Book This Guide</button>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <img class="guide-photo" src="gauid/bent1.png" alt="Hana Adel" />
+        <div class="guide-body">
+          <h3 class="guide-name">Hana Adel</h3>
+          <p class="guide-exp">⏳ 4 years of experience</p>
+          <p class="guide-langs">🗣️ Arabic, English, Spanish</p>
+          <div class="guide-rating">★★★★☆ <span>4.7</span> (76 reviews)</div>
+          <button class="btn-book" onclick="bookTour('Guide: Hana Adel')">Book This Guide</button>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <img class="guide-photo" src="gauid/bent3.jpg" alt="Nour Ali" />
+        <div class="guide-body">
+          <h3 class="guide-name">Nour Ali</h3>
+          <p class="guide-exp">⏳ 6 years of experience</p>
+          <p class="guide-langs">🗣️ Arabic, English, French</p>
+          <div class="guide-rating">★★★★☆ <span>4.8</span> (88 reviews)</div>
+          <button class="btn-book" onclick="bookTour('Guide: Nour Ali')">Book This Guide</button>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <img class="guide-photo" src="gauid/david-clode-xtIZ7SP5mEI-unsplash.jpg" alt="Youssef Badr" />
+        <div class="guide-body">
+          <h3 class="guide-name">Youssef Badr</h3>
+          <p class="guide-exp">⏳ 7 years of experience</p>
+          <p class="guide-langs">🗣️ Arabic, English, Turkish</p>
+          <div class="guide-rating">★★★★★ <span>4.9</span> (143 reviews)</div>
+          <button class="btn-book" onclick="bookTour('Guide: Youssef Badr')">Book This Guide</button>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <img class="guide-photo" src="gauid/mounir-abdi-LIEOrp9I19s-unsplash.jpg" alt="Omar Fares" />
+        <div class="guide-body">
+          <h3 class="guide-name">Omar Fares</h3>
+          <p class="guide-exp">⏳ 3 years of experience</p>
+          <p class="guide-langs">🗣️ Arabic, English</p>
+          <div class="guide-rating">★★★★☆ <span>4.6</span> (54 reviews)</div>
+          <button class="btn-book" onclick="bookTour('Guide: Omar Fares')">Book This Guide</button>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <img class="guide-photo" src="gauid/shashank-verma-muK732L-ezg-unsplash.jpg" alt="Tarek Nabil" />
+        <div class="guide-body">
+          <h3 class="guide-name">Tarek Nabil</h3>
+          <p class="guide-exp">⏳ 9 years of experience</p>
+          <p class="guide-langs">🗣️ Arabic, English, Russian</p>
+          <div class="guide-rating">★★★★★ <span>4.8</span> (167 reviews)</div>
+          <button class="btn-book" onclick="bookTour('Guide: Tarek Nabil')">Book This Guide</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECTION 4: LOGIN -->
+  <section id="section-login" class="section">
+    <div class="login-wrapper">
+      <div class="login-card">
+        <div class="login-logo">
+          <img class="logo-img large" src="imges/ChatGPT_Image_Apr_22__2026__05_15_19_PM-removebg-preview.png" alt="Guide Egypt Logo" />
+          <span class="logo-text"><span class="logo-accent"></span></span>
+        </div>
+        <h2 class="login-title">Welcome Back</h2>
+        <p class="login-sub"></p>
+        <div class="login-form">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" type="text" id="login-name" placeholder="e.g. Ahmed Hassan" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role</label>
+            <select class="form-input" id="login-role">
+              <option value="tourist">Tourist</option>
+              <option value="guide">Tour Guide</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <button class="btn-primary full-width" onclick="handleLogin()">Enter Dashboard →</button>
+        </div>
+        <p class="login-back"><a onclick="showSection('home')">← Back to Home</a></p>
+        <p class="login-back" style="margin-top:8px;">Don't have an account? <a onclick="showSection('register')">Create one</a></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 5: DASHBOARD -->
+  <section id="section-dashboard" class="section">
+    <div class="dashboard-wrapper">
+      <div class="dash-welcome">
+        <h1 id="dash-greeting">Welcome!</h1>
+        <p id="dash-role-label">Tourist Dashboard</p>
+        <button class="btn-secondary" onclick="handleLogout()">Logout</button>
+      </div>
+      <div class="dash-cards">
+        <div class="dash-card" onclick="showSection('tours')">
+          <div class="dash-card-icon">🗺️</div>
+          <h3>Browse Tours</h3>
+          <p>Explore all available tours</p>
+        </div>
+        <div class="dash-card" onclick="showSection('guides')">
+          <div class="dash-card-icon">🧭</div>
+          <h3>Find Guides</h3>
+          <p>Browse certified guides</p>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-icon">📋</div>
+          <h3>My Bookings</h3>
+          <p>View your booked tours</p>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-icon">⭐</div>
+          <h3>My Reviews</h3>
+          <p>Tours you've reviewed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 6: ABOUT US -->
+  <section id="section-about" class="section">
+    <div class="inner-page-hero">
+      <h1>About Us</h1>
+      <p>The team behind Guide Egypt — passionate about safe and authentic tourism</p>
+    </div>
+    <div class="about-mission">
+      <div class="section-header center">
+        <span class="section-tag">Our Mission</span>
+        <h2 class="section-title">Making Egypt safe for every traveler</h2>
+        <p class="mission-text">
+          Guide Egypt was founded with a simple mission: connect tourists with trustworthy,
+          certified local guides. We reduce fraud, improve service quality, and help licensed
+          guides find sustainable income — all while showcasing Egypt's incredible heritage to the world.
+        </p>
+      </div>
+    </div>
+    <div class="team-section">
+      <div class="section-header center">
+        <span class="section-tag">Meet The Team</span>
+        <h2 class="section-title">The people who built Guide Egypt</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <img class="team-photo" src="team/omar.png" alt="Omar Samir" />
+          <div class="team-card-body"><h4 class="team-name">Omar Samir</h4><span class="team-role">Project Lead</span></div>
+        </div>
+        <div class="team-card">
+          <img class="team-photo" src="team/bhar.jpeg" alt="Mahmoud Ahmed" />
+          <div class="team-card-body"><h4 class="team-name">Mahmoud Ahmed</h4><span class="team-role"></span></div>
+        </div>
+        <div class="team-card">
+          <img class="team-photo" src="team/ali.png" alt="Ali Alaa" />
+          <div class="team-card-body"><h4 class="team-name">Ali Alaa</h4><span class="team-role"></span></div>
+        </div>
+        <div class="team-card">
+          <img class="team-photo" src="team/abdo.png" alt="Abdelrahman Mohamed" />
+          <div class="team-card-body"><h4 class="team-name">Abdelrahman Mohamed</h4><span class="team-role"></span></div>
+        </div>
+        <div class="team-card">
+          <img class="team-photo" src="team/0f6894e539589a50809e45833c8bb6c4.jpg" alt="Fatma Ahmed" />
+          <div class="team-card-body"><h4 class="team-name">Fatma Ahmed</h4><span class="team-role"></span></div>
+        </div>
+        <div class="team-card">
+          <img class="team-photo" src="team/0f6894e539589a50809e45833c8bb6c4.jpg" alt="Afaf Ahmed" />
+          <div class="team-card-body"><h4 class="team-name">Afaf Ahmed</h4><span class="team-role"></span></div>
+        </div>
+        <div class="team-card">
+          <img class="team-photo" src="team/0f6894e539589a50809e45833c8bb6c4.jpg" alt="Mohamed Ahmed" />
+          <div class="team-card-body"><h4 class="team-name">Mohamed Ahmed</h4><span class="team-role"></span></div>
+        </div>
+        <div class="team-card">
+          <img class="team-photo" src="team/0f6894e539589a50809e45833c8bb6c4.jpg" alt="Faten Hamama" />
+          <div class="team-card-body"><h4 class="team-name">Faten Hamama</h4><span class="team-role"></span></div>
+        </div>
+        <div class="team-card">
+          <img class="team-photo" src="team/0f6894e539589a50809e45833c8bb6c4.jpg" alt="Madeha Shaban" />
+          <div class="team-card-body"><h4 class="team-name">Madeha Shaban</h4><span class="team-role"></span></div>
+        </div>
+        <div class="team-card">
+          <img class="team-photo" src="team/0f6894e539589a50809e45833c8bb6c4.jpg" alt="Fatma Khaled" />
+          <div class="team-card-body"><h4 class="team-name">Fatma Khaled</h4><span class="team-role"></span></div>
+        </div>
+        <div class="team-card">
+          <img class="team-photo" src="team/WhatsApp Image 2026-04-23 at 9.29.20 PM.jpeg" alt="Fares Mohamed" />
+          <div class="team-card-body"><h4 class="team-name">Fares Mohamed</h4><span class="team-role"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 7: SUPPORT -->
+  <section id="section-support" class="section">
+    <div class="inner-page-hero">
+      <h1>🎧 Technical Support</h1>
+      <p>We're here to help you — reach out anytime</p>
+    </div>
+    <div class="support-wrapper">
+      <div class="support-cards">
+        <div class="support-card">
+          <div class="support-icon">📧</div>
+          <h3>Email Us</h3>
+          <p>Send us your question and we'll reply within 24 hours</p>
+          <a href="mailto:gauid24526@gmail.com" class="btn-support-link">gauid24526@gmail.com</a>
+        </div>
+        <div class="support-card">
+          <div class="support-icon">📞</div>
+          <h3>Call Us</h3>
+          <p>Available Saturday to Thursday, 9 AM – 6 PM</p>
+          <a href="tel:+201016254698" class="btn-support-link">+201016254698</a>
+        </div>
+        <div class="support-card">
+          <div class="support-icon">💬</div>
+          <h3>WhatsApp</h3>
+          <p>Chat with us directly for fast support</p>
+          <a href="https://wa.me/201016254698" target="_blank" class="btn-support-link">Open WhatsApp</a>
+        </div>
+      </div>
+      <div class="support-form-wrap">
+        <h2 class="support-form-title">Send a Message</h2>
+        <p class="support-form-sub">Fill in the form and our team will get back to you shortly</p>
+        <div class="support-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input class="form-input" type="text" id="support-name" placeholder="Ahmed Hassan" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input class="form-input" type="email" id="support-email" placeholder="ahmed@email.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select class="form-input" id="support-subject">
+              <option value="">Select a topic...</option>
+              <option>Booking Issue</option>
+              <option>Payment Problem</option>
+              <option>Guide Complaint</option>
+              <option>Technical Problem</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-input form-textarea" id="support-message" placeholder="Describe your issue in detail..." rows="5"></textarea>
+          </div>
+          <button class="btn-primary full-width" onclick="handleSupportSubmit()">Send Message ✉️</button>
+        </div>
+      </div>
+    </div>
+  </section>
+ <!-- ================================================
+       SECTION 8: REGISTER — إنشاء حساب
+  ================================================ -->
+  <section id="section-register" class="section">
+    <div class="login-wrapper">
+      <div class="login-card" style="max-width:560px;">
+
+        <div class="login-logo">
+          <img class="logo-img large" src="imges/ChatGPT_Image_Apr_22__2026__05_15_19_PM-removebg-preview.png" alt="Guide Egypt Logo" />
+        </div>
+        <h1 class="login-title">Create Account</h1>
+        <p class="login-sub">Join Guide Egypt as a Tourist or a Certified Guide</p>
+
+        <!-- TABS -->
+        <div class="type-tabs">
+          <button class="type-tab active" id="tab-tourist" onclick="switchType('tourist')"> Tourist</button>
+          <button class="type-tab"        id="tab-guide"   onclick="switchType('guide')"> Tour Guide</button>
+        </div>
+
+        <!-- FORM -->
+        <div class="login-form">
+
+          <!-- حقول مشتركة -->
+          <div class="form-group">
+            <label class="form-label">Full Name *</span></label>
+            <input class="form-input" type="text" id="reg-name" placeholder="e.g. Ahmed Hassan" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</span></label>
+            <input class="form-input" type="email" id="reg-email" placeholder="ahmed@email.com" />
+          </div>
+          <div class="reg-form-row">
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">password*</span></label>
+
+              <input class="form-input" type="password" id="reg-password" placeholder="Min. 8 chars" oninput="checkStrength(this.value)" />
+         
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Confirm Password <span style="color:var(--gold)">*</span></label>
+              <input class="form-input" type="password" id="reg-confirm" placeholder="Repeat password" />
+            </div>
+          </div>
+
+          <!-- حقول المرشد السياحي -->
+          <div <button>guide</button>,<button>tourst</button>
+
+       
+    
+            <!-- Union Card -->
+            <div class="form-group">
+              <label class="form-label">Union Card ID <span style="color:var(--gold)">*</span> <span style="font-weight:400;color:#888;font-size:11px;">— Required for verification</span></label>
+              <div class="reg-upload-box reg-upload-full" id="union-upload-area"
+                onmouseover="this.style.borderColor='var(--gold)';this.style.background='var(--gold-pale)'"
+                onmouseout="this.style.borderColor='var(--border)';this.style.background='transparent'">
+                <input type="file" id="reg-union" accept="image/*" onchange="previewUnion(event)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;" />
+                <div id="union-upload-icon" style="font-size:24px;margin-bottom:6px;">🪪</div>
+                <div id="union-upload-text" style="font-size:12px;color:var(--muted);line-height:1.5;">
+                  <strong style="color:var(--gold)">Upload your Syndicate / Union Card</strong><br/><small>JPG, PNG — max 10 MB</small>
+                </div>
+              </div>
+              <div id="union-preview" style="display:none;margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid var(--border);position:relative;">
+                <img id="union-preview-img" src="" alt="Union Card" style="width:100%;height:150px;object-fit:cover;display:block;" />
+                <span style="position:absolute;top:8px;left:8px;background:rgba(14,13,9,.75);color:var(--gold-light);font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;">Union Card ID</span>
+              </div>
+            </div>
+
+          </div>              <label class="form-label">Profile Photo <span style="color:var(--gold)">*</span> <span style="font-weight:400;color:#888;font-size:11px;">— Will appear on your guide profile</span></label>
+              <div class="reg-photo-wrap">
+                <div class="reg-photo-circle" id="photo-circle">
+
+          <!-- نهاية حقول المرشد -->
+
+          <button class="btn-primary full-width" id="reg-submit-btn" onclick="handleRegister()">Create Account →</button>
+        </div>
+
+        <p class="login-back">Already have an account? <a onclick="showSection('login')">Login here</a></p>
+        <p class="login-back" style="margin-top:6px;"><a onclick="showSection('home')">← Back to Home</a></p>
+
+      </div>
+    </div>
+  </section>
+
+
+
+ 
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <span id="toast-message">Action completed!</span>
+  </div>
+
+  <!-- زر الدعم الفني العائم -->
+  <button class="support-fab" onclick="showSection('support')" title="Technical Support">
+    <span class="support-fab-icon"></span>
+    <span class="support-fab-text">Support</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
